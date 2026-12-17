@@ -1,7 +1,9 @@
 from pathlib import Path
-from ..utils.audit_utils import compute_md5, check_audit_logs, write_audit_logs_to_db
+from ..utils.audit_utils import compute_md5, update_audit_logs, check_audit_logs, write_audit_logs_to_db
 import pandas as pd
-from ..transform import clean_products
+from ..validation_and_filtering.validate_customers import validate_data
+from ..load.load_data_to_staging import load_data_to_staing_db
+import subprocess
 
 def process_incoming_files(file_path: str):
     file_hash = compute_md5(file_path)
@@ -22,7 +24,33 @@ def process_incoming_files(file_path: str):
 
 def data_extraction_and_clean(file_path, file_hash):
     df = pd.read_csv(file_path)
-    clean_products(df, file_hash)
+    find_valid_and_invalid_records(df, file_hash)
+
+def find_valid_and_invalid_records(df, file_hash):
+    data = {
+        "batch_id": file_hash,
+        "rows_read": len(df)
+    }
+
+    try:
+        invalid_df, valid_df = validate_data(df)
+        data["rows_quarantined"] = len(invalid_df) 
+        load_data_to_staing_db(valid_df, "products")  
+        invalid_df.to_csv("../data/quarantine/invalid_products.csv", index=False)
+        result = subprocess.run("mv ../data/products.csv ../data/archive/.", capture_output=True, text=True, check=True)
+        print("File Move -> Exit Code:", result.returncode)
+        print("File Move -> Output:\n", result.stdout)
+    except Exception as e:
+        data["execution_status"] = "failed"
+        print(f"Error: {e}")
+    else:
+        data["execution_status"] = "success"
+        print("Product Data cleaned successfully.")
+    finally:
+        print("Execution complete.")
+    
+    df = pd.DataFrame(data)
+    update_audit_logs(df)
 
 if __name__== "main":
     process_incoming_files("../data/raw/products.csv")

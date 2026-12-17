@@ -1,35 +1,37 @@
 import os
 from sqlalchemy import create_engine
+import pandas as pd
+from typing import Any
 
 db_url = f"postgresql+psycopg2://{os.environ["POSTGRES_USER"]}:{os.environ["POSTGRES_PASSWORD"]}@{os.environ["POSTGRES_HOST"]}:{os.environ["POSTGRES_PORT"]}/{os.environ["POSTGRES_DB"]}"
 engine = create_engine(db_url)
 
-def write_customers_data_to_db(df: str) -> bool:
-    df.to_sql(
-        name="ecommerce_etl_staging.customers",  # Target table name
-        con=engine,  # SQLAlchemy engine
-        if_exists="replace",  # Options: 'fail', 'replace', 'append'
-        index=False,  # Prevents writing the DataFrame index as a column
-    )
-    print("Customer Data inserted successfully!")
-    return True
+def read_data_from_staging_db(query: str) -> dict[str, Any]:
+    df = pd.read_sql(query, engine)
 
-def write_products_data_to_db(df: str) -> bool:
-    df.to_sql(
-        name="ecommerce_etl_staging.products",  # Target table name
-        con=engine,  # SQLAlchemy engine
-        if_exists="replace",  # Options: 'fail', 'replace', 'append'
-        index=False,  # Prevents writing the DataFrame index as a column
-    )
-    print("Product Data inserted successfully!")
-    return True
+def write_data_to_staging_db(df: str, source_type: str) -> bool:
+    name = ""
+    message = ""
+    match source_type:
+        case "customers":
+            name = "ecommerce_etl_staging.customers"
+            message = "Customer Data inserted successfully!"
+        case "products":
+            name = "ecommerce_etl_staging.products"
+            message = "Product Data inserted successfully!"
+        case "sales":
+            name = "ecommerce_etl_staging.sales"
+            message = "Sales Data inserted successfully!"
 
-def write_sales_data_to_db(df: str) -> bool:
-    df.to_sql(
-        name="ecommerce_etl_staging.sales",  # Target table name
-        con=engine,  # SQLAlchemy engine
-        if_exists="replace",  # Options: 'fail', 'replace', 'append'
-        index=False,  # Prevents writing the DataFrame index as a column
-    )
-    print("Sales Data inserted successfully!")
-    return True
+    if name:
+        df.to_sql(
+            name=name,  # Target table name
+            con=engine,  # SQLAlchemy engine
+            if_exists="replace",  # Options: 'fail', 'replace', 'append'
+            index=False,  # Prevents writing the DataFrame index as a column
+        )
+        print(message)
+        return True
+    else:
+        print("There is a problem so the data is not inserted!")
+        return False
