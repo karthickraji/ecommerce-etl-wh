@@ -8,6 +8,7 @@ engine = create_engine(db_url)
 
 def read_data_from_staging_db(query: str) -> dict[str, Any]:
     df = pd.read_sql(query, engine)
+    return df
 
 def write_data_to_staging_db(df: str, source_type: str) -> bool:
     name = ""

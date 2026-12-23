@@ -16,6 +16,3 @@ class Customers(BaseModel):
     pincode: int
     registration_date: date
     customer_tier: str
-    total_orders: int = Field(gt=0)
-    total_spent: Decimal = Field(gt=Decimal("0"), max_digits=10, decimal_places=2)
-

@@ -13,9 +13,7 @@ CREATE TABLE ecommerce_etl_staging.customers (
     state VARCHAR(100),
     pincode INT,
     registration_date DATE,
-    customer_tier VARCHAR(100),
-    total_orders INT,
-    total_spent DECIMAL(10, 2)
+    customer_tier VARCHAR(100)
 )
 
 --- create products table

@@ -1,6 +1,6 @@
---- create tables inside 'ecommerce_etl_processed_data' schema
+--- create tables inside 'ecommerce_etl_processed' schema
 --- create customers table
-CREATE TABLE ecommerce_etl_processed_data.customers (
+CREATE TABLE ecommerce_etl_processed.customers (
     customer_id SERIAL PRIMARY KEY,
     customer_name VARCHAR(100),
     gender VARCHAR(50),
@@ -19,7 +19,7 @@ CREATE TABLE ecommerce_etl_processed_data.customers (
 )
 
 --- create products table
-CREATE TABLE ecommerce_etl_processed_data.products (
+CREATE TABLE ecommerce_etl_processed.products (
     product_id SERIAL PRIMARY KEY,
     product_name VARCHAR(100),
     category VARCHAR(100),
@@ -35,7 +35,7 @@ CREATE TABLE ecommerce_etl_processed_data.products (
 )
 
 --- create sales table
-CREATE TABLE ecommerce_etl_processed_data.sales (
+CREATE TABLE ecommerce_etl_processed.sales (
     order_id INT,
     customer_id INT,
     product_id INT,
