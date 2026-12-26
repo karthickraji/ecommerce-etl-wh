@@ -1,7 +1,7 @@
 --- create tables inside 'ecommerce_etl_staging' schema
 --- create customers table
 CREATE TABLE ecommerce_etl_staging.customers (
-    customer_id SERIAL PRIMARY KEY,
+    customer_id VARCHAR(100),
     customer_name VARCHAR(100),
     gender VARCHAR(50),
     age INT,
@@ -18,7 +18,7 @@ CREATE TABLE ecommerce_etl_staging.customers (
 
 --- create products table
 CREATE TABLE ecommerce_etl_staging.products (
-    product_id SERIAL PRIMARY KEY,
+    product_id VARCHAR(100),
     product_name VARCHAR(100),
     category VARCHAR(100),
     brand VARCHAR(100),
@@ -34,9 +34,9 @@ CREATE TABLE ecommerce_etl_staging.products (
 
 --- create sales table
 CREATE TABLE ecommerce_etl_staging.sales (
-    order_id INT,
-    customer_id INT,
-    product_id INT,
+    order_id VARCHAR(100),
+    customer_id VARCHAR(100),
+    product_id VARCHAR(100),
     order_date DATE,
     order_time TIME
     delivery_date DATE,

@@ -1,12 +1,13 @@
 --- create tables inside 'ecommerce_etl_wh_data' schema
 --- create fact_order_items table
 --- Table type is Fact
-CREATE TABLE ecommerce_etl_wh_data.fact_order_items (
+CREATE TABLE ecommerce_etl_warehouse.fact_order_items (
     order_item_sk BIGSERIAL PRIMARY KEY,
     order_id INT,
     item_seq VARCHAR(100),
     customer_sk INT,
     product_sk INT,
+    date_sk INT,
     quantity INT,
     unit_price DECIMAL(10, 2),
     discount_amt DECIMAL(10, 2),
@@ -15,7 +16,7 @@ CREATE TABLE ecommerce_etl_wh_data.fact_order_items (
 
 --- create dim_customers table
 --- Table type is Dimension and SCD-2
-CREATE TABLE ecommerce_etl_wh_data.dim_customers (
+CREATE TABLE ecommerce_etl_warehouse.dim_customers (
     customer_sk SERIAL PRIMARY KEY,
     customer_id INT, --- natural key
     full_name VARCHAR(100),
@@ -29,7 +30,7 @@ CREATE TABLE ecommerce_etl_wh_data.dim_customers (
 
 --- create dim_products table
 --- Table type is Dimension and SCD-1
-CREATE TABLE ecommerce_etl_wh_data.dim_products (
+CREATE TABLE ecommerce_etl_warehouse.dim_products (
     product_sk SERIAL PRIMARY KEY,
     product_id INT, --- natural key
     product_name VARCHAR(100),
@@ -41,7 +42,7 @@ CREATE TABLE ecommerce_etl_wh_data.dim_products (
 
 --- create dim_date table
 --- Table type is Dimension
-CREATE TABLE ecommerce_etl_wh_data.dim_date (
+CREATE TABLE ecommerce_etl_warehouse.dim_date (
     date_sk INT,
     full_date TIMESTAMP,
     day_of_week VARCHAR(100),

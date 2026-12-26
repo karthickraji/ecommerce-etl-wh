@@ -1,4 +1,4 @@
-from ..models.customers import Customers
+from ..models.raw_customers import RawCustomers
 import pandas as pd
 
 def validate_data(df):
@@ -6,7 +6,7 @@ def validate_data(df):
     invalid_records = []
         
     for record in df.to_dict(orient="records"):
-        validated = Customers(**record)
+        validated = RawCustomers(**record)
         
         try:
             valid_records.append(validated.model_dump())

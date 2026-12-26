@@ -1,9 +1,10 @@
 from pydantic import BaseModel, Field
 from datetime import date
-from decimal import Decimal
 
-class Customers(BaseModel):
-    customer_id: int
+class RawCustomers(BaseModel):
+    customer_id: str = Field(
+        pattern="^CUST\d{8}$"
+    )
     customer_name: str
     gender: str
     age: int = Field(gt=0)
@@ -16,3 +17,4 @@ class Customers(BaseModel):
     pincode: int
     registration_date: date
     customer_tier: str
+    ingested_at: date

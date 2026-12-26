@@ -2,8 +2,8 @@ from pydantic import BaseModel, Field
 from datetime import date
 from decimal import Decimal
 
-class Products(BaseModel):
-    product_id: int
+class CleanedProducts(BaseModel):
+    product_id: str
     product_name: str
     category: str
     brand: str
@@ -15,3 +15,4 @@ class Products(BaseModel):
     weight_kg: Decimal = Field(gt=Decimal("0"), max_digits=10, decimal_places=2)
     avg_rating: Decimal = Field(gt=Decimal("0"), max_digits=10, decimal_places=2)
     total_review: int = Field(gt=0)
+    processed_at: date

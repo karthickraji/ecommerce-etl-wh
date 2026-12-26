@@ -1,4 +1,4 @@
-from ..models.sales import Sales
+from ..models.raw_sales import RawSales
 import pandas as pd
 
 def validate_data(df):
@@ -6,7 +6,7 @@ def validate_data(df):
     invalid_records = []
         
     for record in df.to_dict(orient="records"):
-        validated = Sales(**record)
+        validated = RawSales(**record)
         
         try:
             valid_records.append(validated.model_dump())

@@ -2,10 +2,16 @@ from pydantic import BaseModel, Field
 from datetime import date, time
 from decimal import Decimal
 
-class Sales(BaseModel):
-    order_id: int
-    customer_id: int
-    product_id: int
+class RawSales(BaseModel):
+    order_id: str = Field(
+        pattern="^ORD\d{10}$"
+    )
+    customer_id: str = Field(
+        pattern="^CUST\d{8}$"
+    )
+    product_id: str = Field(
+        pattern="^PROD\d{6}$"
+    )
     order_date: date
     order_time: time
     delivery_date: date
@@ -24,3 +30,4 @@ class Sales(BaseModel):
     state: str
     customer_age: int = Field(gt=0)
     customer_age_group: str
+    ingested_at: date
