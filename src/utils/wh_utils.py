@@ -8,6 +8,7 @@ engine = create_engine(db_url)
 
 def read_data_from_wh_db(query: str) -> dict[str, Any]:
     df = pd.read_sql(query, engine)
+    return df
 
 def create_dim_customers(df: str):
     name = "ecommerce_etl_warehouse.dim_customers"
@@ -18,6 +19,7 @@ def create_dim_customers(df: str):
             index=False,  # Prevents writing the DataFrame index as a column
         )
     print("dim customer data inserted successfully!")
+    return df
 
 def create_dim_products(df: str):
     name = "ecommerce_etl_warehouse.dim_products"
@@ -28,6 +30,7 @@ def create_dim_products(df: str):
             index=False,  # Prevents writing the DataFrame index as a column
         )
     print("dim product data inserted successfully!")
+    return df
 
 def create_dim_date(df: str):
     name = "ecommerce_etl_warehouse.dim_date"
@@ -38,6 +41,7 @@ def create_dim_date(df: str):
             index=False,  # Prevents writing the DataFrame index as a column
         )
     print("dim date data inserted successfully!")
+    return df
 
 def create_fact_order_items(df: str):
     name = "ecommerce_etl_warehouse.fact_order_items"
@@ -48,3 +52,4 @@ def create_fact_order_items(df: str):
             index=False,  # Prevents writing the DataFrame index as a column
         )
     print("fact order items data inserted successfully!")
+    return df

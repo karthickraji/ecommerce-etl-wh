@@ -14,13 +14,13 @@ def write_data_to_processed_db(df: str, source_type: str) -> bool:
     message = ""
     match source_type:
         case "customers":
-            name = "ecommerce_etl_processed.customers"
+            name = "ecommerce_etl_processed.cleaned_customers"
             message = "Customer Data inserted successfully!"
         case "products":
-            name = "ecommerce_etl_processed.products"
+            name = "ecommerce_etl_processed.cleaned_products"
             message = "Product Data inserted successfully!"
         case "sales":
-            name = "ecommerce_etl_processed.sales"
+            name = "ecommerce_etl_processed.cleaned_sales"
             message = "Sales Data inserted successfully!"
 
     if name:

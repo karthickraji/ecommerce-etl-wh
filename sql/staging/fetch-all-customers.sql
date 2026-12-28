@@ -1,0 +1,1 @@
+SELECT * FROM ecommerce_etl_staging.raw_customers

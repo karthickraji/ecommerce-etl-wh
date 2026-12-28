@@ -1,6 +1,6 @@
 --- create tables inside 'ecommerce_etl_staging' schema
 --- create customers table
-CREATE TABLE ecommerce_etl_staging.customers (
+CREATE TABLE ecommerce_etl_staging.raw_customers (
     customer_id VARCHAR(100),
     customer_name VARCHAR(100),
     gender VARCHAR(50),
@@ -13,11 +13,12 @@ CREATE TABLE ecommerce_etl_staging.customers (
     state VARCHAR(100),
     pincode INT,
     registration_date DATE,
-    customer_tier VARCHAR(100)
+    customer_tier VARCHAR(100),
+    ingested_at: TIMESTAMP
 )
 
 --- create products table
-CREATE TABLE ecommerce_etl_staging.products (
+CREATE TABLE ecommerce_etl_staging.raw_products (
     product_id VARCHAR(100),
     product_name VARCHAR(100),
     category VARCHAR(100),
@@ -29,11 +30,12 @@ CREATE TABLE ecommerce_etl_staging.products (
     stock_quantity INT,
     weight_kg DECIMAL(10, 2),
     avg_rating DECIMAL(10, 2),
-    total_review INT
+    total_review INT,
+    ingested_at: TIMESTAMP
 )
 
 --- create sales table
-CREATE TABLE ecommerce_etl_staging.sales (
+CREATE TABLE ecommerce_etl_staging.raw_sales (
     order_id VARCHAR(100),
     customer_id VARCHAR(100),
     product_id VARCHAR(100),
@@ -54,5 +56,6 @@ CREATE TABLE ecommerce_etl_staging.sales (
     city VARCHAR(100),
     state VARCHAR(100),
     customer_age INT,
-    customer_age_group VARCHAR(100)
+    customer_age_group VARCHAR(100),
+    ingested_at: TIMESTAMP
 )

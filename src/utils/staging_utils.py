@@ -15,13 +15,13 @@ def write_data_to_staging_db(df: str, source_type: str) -> bool:
     message = ""
     match source_type:
         case "customers":
-            name = "ecommerce_etl_staging.customers"
+            name = "ecommerce_etl_staging.raw_customers"
             message = "Customer Data inserted successfully!"
         case "products":
-            name = "ecommerce_etl_staging.products"
+            name = "ecommerce_etl_staging.raw_products"
             message = "Product Data inserted successfully!"
         case "sales":
-            name = "ecommerce_etl_staging.sales"
+            name = "ecommerce_etl_staging.raw_sales"
             message = "Sales Data inserted successfully!"
 
     if name:

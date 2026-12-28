@@ -1,5 +1,6 @@
 import pandas as pd
 import subprocess
+from datetime import datetime, timezone
 
 from pathlib import Path
 from ..utils.audit_utils import compute_md5, check_audit_logs, write_audit_logs_to_db, update_audit_logs
@@ -37,7 +38,9 @@ def find_valid_and_invalid_records(df, file_hash):
     
     try: 
         invalid_df, valid_df = validate_data(df)
-        data["rows_quarantined"] = len(invalid_df)   
+        data["rows_quarantined"] = len(invalid_df)
+        # Current UTC date - utc_today
+        valid_df["ingested_at"] = datetime.now(timezone.utc)
         load_data_to_staing_db(valid_df, "customers")
         invalid_df.to_csv("../data/quarantine/invalid_customers.csv", index=False)
         result = subprocess.run("mv ../data/customers.csv ../data/archive/.", capture_output=True, text=True, check=True)

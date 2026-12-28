@@ -1,6 +1,6 @@
 --- create tables inside 'ecommerce_etl_processed' schema
 --- create customers table
-CREATE TABLE ecommerce_etl_processed.customers (
+CREATE TABLE ecommerce_etl_processed.cleaned_customers (
     customer_id SERIAL PRIMARY KEY,
     customer_name VARCHAR(100),
     gender VARCHAR(50),
@@ -15,11 +15,12 @@ CREATE TABLE ecommerce_etl_processed.customers (
     registration_date DATE,
     customer_tier VARCHAR(100),
     total_orders INT,
-    total_spent DECIMAL(10, 2)
+    total_spent DECIMAL(10, 2),
+    processed_at TIMESTAMP
 )
 
 --- create products table
-CREATE TABLE ecommerce_etl_processed.products (
+CREATE TABLE ecommerce_etl_processed.cleaned_products (
     product_id SERIAL PRIMARY KEY,
     product_name VARCHAR(100),
     category VARCHAR(100),
@@ -31,11 +32,12 @@ CREATE TABLE ecommerce_etl_processed.products (
     stock_quantity INT,
     weight_kg DECIMAL(10, 2),
     avg_rating DECIMAL(10, 2),
-    total_review INT
+    total_review INT,
+    processed_at TIMESTAMP
 )
 
 --- create sales table
-CREATE TABLE ecommerce_etl_processed.sales (
+CREATE TABLE ecommerce_etl_processed.cleaned_sales (
     order_id INT,
     customer_id INT,
     product_id INT,
@@ -56,5 +58,6 @@ CREATE TABLE ecommerce_etl_processed.sales (
     city VARCHAR(100),
     state VARCHAR(100),
     customer_age INT,
-    customer_age_group VARCHAR(100)
+    customer_age_group VARCHAR(100),
+    processed_at TIMESTAMP
 )

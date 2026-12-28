@@ -4,7 +4,6 @@
 CREATE TABLE ecommerce_etl_warehouse.fact_order_items (
     order_item_sk BIGSERIAL PRIMARY KEY,
     order_id INT,
-    item_seq VARCHAR(100),
     customer_sk INT,
     product_sk INT,
     date_sk INT,
@@ -35,7 +34,6 @@ CREATE TABLE ecommerce_etl_warehouse.dim_products (
     product_id INT, --- natural key
     product_name VARCHAR(100),
     category VARCHAR(100),
-    sub_category VARCHAR(100),
     brand VARCHAR(100),
     unit_cost DECIMAL(10, 2)
 )

@@ -4,6 +4,7 @@ import pandas as pd
 from ..validation_and_filtering.validate_customers import validate_data
 from ..load.load_data_to_staging import load_data_to_staing_db
 import subprocess
+from datetime import datetime, timezone
 
 
 def process_incoming_files(file_path: str):
@@ -35,7 +36,9 @@ def find_valid_and_invalid_records(df, file_hash):
 
     try:
         invalid_df, valid_df = validate_data(df)
-        data["rows_quarantined"] = len(invalid_df) 
+        data["rows_quarantined"] = len(invalid_df)
+        # Current UTC date - utc_today
+        valid_df["ingested_at"] = datetime.now(timezone.utc)
         load_data_to_staing_db(valid_df, "sales")  
         invalid_df.to_csv("../data/quarantine/invalid_customers.csv", index=False)
         result = subprocess.run("mv ../data/customers.csv ../data/archive/.", capture_output=True, text=True, check=True)
