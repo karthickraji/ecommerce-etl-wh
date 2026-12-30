@@ -3,8 +3,8 @@ from ..load.load_data_to_processed_db import load_data_to_processed_db
 from ..utils.staging_queries_utils import fetch_all_customers
 from datetime import datetime, timezone
 
-def clean_data():
-    query = fetch_all_customers
+def clean_customers():
+    query = fetch_all_customers()
     df = read_data_from_staging_db(query)
 
     # Remove exact duplicate rows across all columns (keeps the first occurrence)
@@ -20,5 +20,5 @@ def clean_data():
     return df
 
 if __name__ == "main":
-    df = clean_data()
+    df = clean_customers()
     load_data_to_processed_db(df, "customers")

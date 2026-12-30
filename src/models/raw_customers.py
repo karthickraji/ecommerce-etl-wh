@@ -17,4 +17,4 @@ class RawCustomers(BaseModel):
     pincode: int
     registration_date: date
     customer_tier: str
-    ingested_at: date
+    ingested_at: date | None = None

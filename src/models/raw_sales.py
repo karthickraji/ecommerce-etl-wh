@@ -30,4 +30,4 @@ class RawSales(BaseModel):
     state: str
     customer_age: int = Field(gt=0)
     customer_age_group: str
-    ingested_at: date
+    ingested_at: date | None = None

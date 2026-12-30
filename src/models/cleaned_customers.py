@@ -15,4 +15,4 @@ class CleanedCustomers(BaseModel):
     pincode: int
     registration_date: date
     customer_tier: str
-    processed_at: date
+    processed_at: date 

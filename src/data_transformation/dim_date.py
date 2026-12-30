@@ -2,14 +2,17 @@ from ..load.load_data_to_wh import load_order_date_to_dim_date
 from ..utils.wh_utils import read_data_from_wh_db
 from ..utils.processed_db_queries_utils import fetch_order_timestamps_from_sales_query
 from datetime import datetime
+import pandas as pd
 
-def load_order_dates():
-    query = fetch_order_timestamps_from_sales_query
+def load_dim_date():
+    query = fetch_order_timestamps_from_sales_query()
     sales_df = read_data_from_wh_db(query)
-    new_df = []
-    for row in sales_df.itertupeles(index=False):
+    new_records = []
+    for row in sales_df.itertuples(index=False):
         date_hash = extract_date_attributes(row.order_date)
-        new_df.append(date_hash)
+        new_records.append(date_hash)
+
+    new_df = pd.DataFrame(new_records)
     load_order_date_to_dim_date(new_df)
 
 def extract_date_attributes(order_date):
@@ -33,3 +36,7 @@ def extract_date_attributes(order_date):
         "is_weekend": date_time.weekday() >= 5
     }
     return date_hash
+
+
+if __name__== "main":
+    load_dim_date()

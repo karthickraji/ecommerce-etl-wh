@@ -1,19 +1,19 @@
 from ..models.raw_customers import RawCustomers
 import pandas as pd
+from pydantic import ValidationError
 
 def validate_data(df):
     valid_records = []
     invalid_records = []
         
     for record in df.to_dict(orient="records"):
-        validated = RawCustomers(**record)
-        
         try:
-            valid_records.append(validated.model_dump())
-        except Exception as error:
+            valid_row = RawCustomers.model_validate(record)
+            valid_records.append(valid_row)
+        except ValidationError as error:
             invalid_records.append({
-                "record": record,
-                "error": str(error)
+                "raw_data": record,
+                "error": error.errors(include_url=False) # Clean JSON-serializable list of errors
             })
         
     invalid_df = pd.DataFrame(invalid_records)
